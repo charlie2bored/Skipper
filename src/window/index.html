@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skipper</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-app="{{APP_ID}}">
+<aside>
+  <div class="brand"><img src="icon.png" alt="" width="34" height="34"><span>Skipper</span></div>
+  <h2 id="owner">Playlists</h2>
+  <nav id="playlists" aria-labelledby="owner"></nav>
+  <form id="add">
+    <label for="link">Add a playlist</label>
+    <div><input id="link" type="url" placeholder="Paste a link" autocomplete="off"><button type="submit">Add</button></div>
+  </form>
+  <button id="theme" class="quiet" type="button" aria-pressed="false">Dark mode</button>
+</aside>
+
+<main>
+  <header>
+    <div id="cover" class="art big"></div>
+    <div class="heading">
+      <h1 id="name">Loading…</h1>
+      <p id="count"></p>
+    </div>
+    <div class="actions">
+      <button id="playAll" class="main" type="button"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Play</button>
+      <button id="mix" type="button"><svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4V8.5h-1.6L6.9 18H2v-2.6h3.7L14.2 6H17zM2 6h4.9l2.4 2.7-1.7 1.9L5.7 8.6H2zm15 7l4 4-4 4v-2.5h-2.8l-2.5-2.8 1.7-1.9 2 2.2H17z"/></svg>Shuffle</button>
+      <input id="search" type="search" placeholder="Search songs" aria-label="Search songs, artists or albums">
+    </div>
+  </header>
+  <div class="columns" aria-hidden="true"><span></span><span>Song</span><span class="album">Album</span><span class="time">Time</span><span></span></div>
+  <div id="list" tabindex="0" role="listbox" aria-label="Songs"><div id="rows"></div></div>
+  <p id="empty" hidden></p>
+</main>
+
+<footer>
+  <div class="now">
+    <div id="nowArt" class="art"></div>
+    <div class="words"><strong id="nowTitle">Nothing playing</strong><span id="nowArtist">Join a voice channel and pick a song</span></div>
+  </div>
+  <div class="center">
+    <div class="buttons">
+      <button id="shuffle" type="button" title="Shuffle what's coming up" aria-label="Shuffle what's coming up"><svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4V8.5h-1.6L6.9 18H2v-2.6h3.7L14.2 6H17zM2 6h4.9l2.4 2.7-1.7 1.9L5.7 8.6H2zm15 7l4 4-4 4v-2.5h-2.8l-2.5-2.8 1.7-1.9 2 2.2H17z"/></svg></button>
+      <button id="previous" type="button" title="Previous song" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M5 5h2.6v14H5zM19.5 5v14L9 12z"/></svg></button>
+      <button id="toggle" type="button" title="Play or pause" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path class="play" d="M7.5 4.5v15l12-7.5z"/><path class="pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
+      <button id="skip" type="button" title="Next song" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M16.4 5H19v14h-2.6zM4.5 5v14L15 12z"/></svg></button>
+      <button id="loop" type="button" title="Repeat" aria-label="Repeat"><svg viewBox="0 0 24 24"><path d="M17 1.5l4.5 4L17 9.5V6.8H7.2a2 2 0 0 0-2 2V11H2.6V8.8a4.6 4.6 0 0 1 4.6-4.6H17zM7 22.5l-4.5-4 4.5-4v2.7h9.8a2 2 0 0 0 2-2V13h2.6v2.2a4.6 4.6 0 0 1-4.6 4.6H7z"/></svg><i>1</i></button>
+    </div>
+    <div class="progress"><span id="at">0:00</span><div class="bar"><div id="fill"></div></div><span id="length">0:00</span></div>
+  </div>
+  <div class="side">
+    <button id="voice" type="button" title="Voice commands" aria-label="Voice commands"><svg viewBox="0 0 24 24"><path d="M12 14.5a3.5 3.5 0 0 0 3.5-3.5V6a3.5 3.5 0 0 0-7 0v5a3.5 3.5 0 0 0 3.5 3.5zM18.5 11a6.5 6.5 0 0 1-13 0H3.3a8.7 8.7 0 0 0 7.6 8.6V22h2.2v-2.4a8.7 8.7 0 0 0 7.6-8.6z"/></svg></button>
+    <svg class="speaker" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4.5v-15L7 9zM15 8.2a5 5 0 0 1 0 7.6v2.6a7.3 7.3 0 0 0 0-12.8z"/></svg>
+    <input id="volume" type="range" min="0" max="100" aria-label="Volume">
+  </div>
+</footer>
+<div id="toast" role="status"></div>
+<script src="sdk.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
